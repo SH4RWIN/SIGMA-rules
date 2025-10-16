@@ -1,0 +1,26 @@
+title: Linux SSH Connection Initiated
+id: 6c3f5c47-3f6c-4cd8-851a-8d6e213b81ab
+status: stable
+description: Detects outgoing SSH connections from a Linux host, which may indicate administrative activity or potential lateral movement.
+author: Cybersecurity Expert
+date: 2025/10/15
+tags:
+  - attack.lateral-movement
+  - attack.t1021.004
+logsource:
+  product: linux
+  category: network_connection
+detection:
+  selection:
+    DestinationPort: 22
+    Initiated: 'true'
+    Image|endswith: '/ssh'
+  condition: selection
+fields:
+  - SourceIp
+  - DestinationIp
+  - Image
+  - CommandLine
+falsepositives:
+  - Legitimate SSH administrative access
+level: medium

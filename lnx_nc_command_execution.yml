@@ -1,0 +1,31 @@
+title: Netcat (nc / netcat / ncat) Execution - Linux
+id: 4d7a8efc-5212-4c38-a671-32f458a8e901
+description: Detect execution of Netcat binaries (nc, netcat, ncat) on Linux systems via auditd/execve or process events.
+status: experimental
+logsource:
+  product: Linux
+  service: auditd
+  category: process_creation
+detection:
+  selection_exe:
+    exe|endswith:
+      - "/nc"
+      - "/netcat"
+      - "/ncat"
+  selection_cmd:
+    command|contains:
+      - " nc "
+      - " netcat "
+      - " ncat "
+      - " /usr/bin/nc"
+      - " /bin/nc"
+      - " -e /bin/"
+  condition: selection_image or selection_cmdline
+fields:
+  - Image
+  - User
+  - CommandLine
+  - ParentImage
+level: critical
+tags:
+  - attack.t1040   # (related: ingress/egress tools) - tool usage

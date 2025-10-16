@@ -1,0 +1,19 @@
+title: Multiple Failed SSH Logins from Same IP
+id: 67b9e9c3-8a23-4562-8df9-1e3560a778a1
+description: Detects multiple failed SSH login attempts from the same IP, typical of brute-force attacks.
+status: stable
+logsource:
+  product: linux
+  service: auth
+detection:
+  selection:
+    message|contains: "Failed password for"
+  timeframe: 5m
+  condition: selection | count(src_ip) by src_ip > 5
+fields:
+  - user
+  - src_ip
+  - message
+level: high
+tags:
+  - attack.t1110

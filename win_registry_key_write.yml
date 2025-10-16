@@ -1,0 +1,32 @@
+title: Registry Startup Key Write by Non-Trusted Process
+id: 8a3d2f6b-9cd1-4f1e-b973-3a92cd32ad41
+status: experimental
+description: Detects processes modifying registry run keys used for persistence (e.g. HKCU\Software\Microsoft\Windows\CurrentVersion\Run).
+author: Cybersecurity Analyst
+date: 2025/10/15
+references:
+  - https://attack.mitre.org/techniques/T1547/001/
+tags:
+  - attack.persistence
+  - attack.t1547.001
+logsource:
+  product: windows
+  category: registry_event
+detection:
+  selection:
+    TargetObject|contains:
+      - '\\Software\\Microsoft\\Windows\\CurrentVersion\\Run'
+      - '\\Software\\Microsoft\\Windows\\CurrentVersion\\RunOnce'
+  filter_trusted:
+    Image|startswith:
+      - 'C:\\Windows\\System32\\'
+      - 'C:\\Program Files\\'
+  condition: selection and not filter_trusted
+fields:
+  - TargetObject
+  - Image
+  - Details
+falsepositives:
+  - Legitimate installers or system updates writing to Run keys
+  - intended Registry Writings
+level: high

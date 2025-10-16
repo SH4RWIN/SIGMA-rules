@@ -1,0 +1,28 @@
+title: Linux Removable Media Device Plug In / Add Event
+id: d9a2c5f4-2a94-4fc1-9b76-ce1e9d6f484e
+status: experimental
+description: Detect udev “add block device” events that likely correspond to removable media insertion (USB drives, external disks).
+author: Cybersecurity Expert
+date: 2025/10/15
+logsource:
+  product: linux
+  service: journald     # or “systemd-journal” or “udev” depending on your pipeline
+  category: system
+detection:
+  selection:
+    Message|contains:
+      - 'add'
+      - 'usb'
+      - 'block'
+  condition: selection
+fields:
+  - Device
+  - Message
+  - UdevAction
+  - Vendor
+  - Serial
+tags:
+  - attack.initial_access
+falsepositives:
+  - Users connecting USB drives intentionally
+level: medium

@@ -1,0 +1,35 @@
+title: Suspicious Download and Execute via wget/curl
+id: c3f1a2b4-1234-5678-90ab-cdef12345678
+status: experimental
+description: Detects curl or wget commands used to download and execute a script from a URL — common pattern in payload delivery.
+author: Cybersecurity Analyst
+references:
+  - https://attack.mitre.org/techniques/T1059/001/
+tags:
+  - attack.execution
+  - attack.t1059.004
+logsource:
+  product: linux
+  service: auditd
+  category: process_creation
+detection:
+  selection:
+    Image|endswith:
+      - 'curl'
+      - 'wget'
+    CommandLine|contains:
+      - 'http'
+      - '.sh'
+      - 'https'
+    ParentImage|endswith:
+      - '/bash'
+      - '/bin/bash'
+      - '/usr/bin/bash'
+      - '/sh'
+      - '/bin/sh'
+      - '/usr/bin/sh'
+  condition: selection
+falsepositives:
+  - automated system updates
+  - Legitimate Installation of applications
+level: high
